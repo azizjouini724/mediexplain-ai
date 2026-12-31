@@ -8,7 +8,8 @@ from app.domain.interfaces.llm_provider import LLMProvider
 load_dotenv()
 
 class GeminiProvider(LLMProvider):
-        def __init__(self):
+        def __init__(self, system_prompt: str):
+            self.system_prompt = system_prompt
             self.client = genai.Client(
             http_options=types.HttpOptions(timeout=60_000)
         )
@@ -18,7 +19,8 @@ class GeminiProvider(LLMProvider):
                 model="gemini-3.5-flash-lite",
                 contents=question,
                 config=types.GenerateContentConfig(
-                thinking_config=types.ThinkingConfig(thinking_level="low")
+                    system_instruction=self.system_prompt,
+                    thinking_config=types.ThinkingConfig(thinking_level="low")
                 ),
             )
             return response.text
