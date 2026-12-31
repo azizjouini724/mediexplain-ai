@@ -1,9 +1,13 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field
+from app.application.system_prompt import SYSTEM_PROMPT
+from app.application.use_cases.ask_question import AskQuestion
+from app.infrastructure.ai.llm_client import GeminiProvider
 class ChatRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=3, max_length=500)
 
+ask_question_use_case = AskQuestion(GeminiProvider(SYSTEM_PROMPT))
 app = FastAPI()
 
 @app.get("/health")
@@ -15,4 +19,4 @@ def about():
 
 @app.post("/api/chat")
 def chat(request: ChatRequest):
-    return {"answer": f"Réponse simulée à : {request.question}"}
+    return {"answer": ask_question_use_case.execute(request.question)}
