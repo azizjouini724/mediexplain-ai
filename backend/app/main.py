@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from app.domain.errors import LLMError
 from pydantic import BaseModel, ConfigDict, Field
 from app.application.system_prompt import SYSTEM_PROMPT
 from app.application.use_cases.ask_question import AskQuestion
@@ -19,4 +20,7 @@ def about():
 
 @app.post("/api/chat")
 def chat(request: ChatRequest):
-    return {"answer": ask_question_use_case.execute(request.question)}
+    try:
+        return {"answer": ask_question_use_case.execute(request.question)}
+    except LLMError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)

@@ -57,3 +57,29 @@ L'application respecte les limites suivantes :
 - Les tests doivent utiliser uniquement des documents publics, fictifs ou anonymisés. Aucun véritable dossier médical contenant des données personnelles ne doit être utilisé.
 
 **Avertissement :** les réponses générées par l'intelligence artificielle peuvent contenir des erreurs. Les informations fournies par MediExplain AI doivent toujours être vérifiées auprès d'un professionnel de santé.
+## Installation (Windows, PowerShell)
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Créer `backend/.env` avec sa propre clé Google AI Studio :
+
+```
+GEMINI_API_KEY=votre_cle
+```
+
+## Lancement
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Documentation interactive : http://127.0.0.1:8000/docs
+
+## État actuel
+
+Le backend répond via Gemini. L'interface web et le RAG ne sont pas encore développés. Au niveau gratuit, ne saisir que des données fictives.
